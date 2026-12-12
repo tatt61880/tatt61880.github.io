@@ -52,12 +52,12 @@ a {
   text-underline-offset: 0.15em;
 }
 
-a[href^="https://"]::after,
-a[href^="http://"]::after {
+a[href^='https://']::after,
+a[href^='http://']::after {
   display: inline-block;
   margin-left: 0.2em;
   font-size: 0.85em;
-  content: "↗";
+  content: '↗';
 }
 
 table {

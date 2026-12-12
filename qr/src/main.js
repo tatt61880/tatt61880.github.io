@@ -38,14 +38,17 @@
 
     // set default values
     // typeNumber < 1 for automatic calculation
-    const settings = Object.assign({
-      width: 256,
-      height: 256,
-      typeNumber: -1,
-      correctLevel: window.QRErrorCorrectLevel.L,
-      background: '#ffffff',
-      foreground: '#000000'
-    }, options);
+    const settings = Object.assign(
+      {
+        width: 256,
+        height: 256,
+        typeNumber: -1,
+        correctLevel: window.QRErrorCorrectLevel.L,
+        background: '#ffffff',
+        foreground: '#000000',
+      },
+      options,
+    );
 
     function createCanvas() {
       const canvasElem = document.createElement('canvas');
