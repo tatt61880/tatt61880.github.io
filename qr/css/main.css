@@ -18,10 +18,19 @@ body {
 }
 
 h1 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 1px;
   margin: 0;
   font-size: 18px;
   color: #000055;
   background-color: #c0cbff;
+}
+
+h1 img {
+  flex-shrink: 0;
+  image-rendering: pixelated;
 }
 
 div {
