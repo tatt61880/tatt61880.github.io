@@ -93,7 +93,7 @@ tr:nth-child(odd) {
 
 th,
 td {
-  padding: 8px 10px;
+  padding: 6px 8px;
   vertical-align: top;
   border: 1px solid #9aa6cf;
 }
@@ -207,7 +207,7 @@ a:focus-visible {
   }
 
   td {
-    padding: 8px 12px;
+    padding: 6px 10px;
     border: 0;
   }
 
