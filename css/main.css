@@ -34,8 +34,16 @@ h4 {
 }
 
 h1 {
-  padding: 10px 15px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 1px;
   font-size: 1.4rem;
+}
+
+h1 img {
+  flex-shrink: 0;
+  image-rendering: pixelated;
 }
 
 h2 {
