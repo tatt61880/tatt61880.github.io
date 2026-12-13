@@ -15,5 +15,24 @@
     "editor.defaultFormatter": "vscode.json-language-features"
   },
   "editor.formatOnSave": true,
-  "liveServer.settings.port": 0
+  "liveServer.settings.port": 0,
+  "liveServer.settings.mount": [
+    ["/symmetry-puzzle", "../symmetry-puzzle"],
+    ["/domino-counting", "../domino-counting"],
+    ["/tyo2020pzl", "../tyo2020pzl"],
+    ["/symmetry-mino-subtraction", "../symmetry-mino-subtraction"],
+    ["/kuin-web", "../kuin-web"],
+    ["/tatt_str", "../tatt_str"],
+    ["/RookWord", "../RookWord"],
+    ["/OldMaidQuizTool", "../OldMaidQuizTool"],
+    ["/did_you_mean", "../did_you_mean"],
+    ["/MathematicalStr", "../MathematicalStr"],
+    ["/hanoi", "../hanoi"],
+    ["/AtanMagic", "../AtanMagic"],
+    ["/ff_table", "../ff_table"],
+    ["/phn_output", "../phn_output"],
+    ["/smm2", "../smm2"],
+    ["/atcoder", "../atcoder"],
+    ["/yukicoder", "../yukicoder"]
+  ]
 }
