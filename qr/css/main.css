@@ -42,12 +42,11 @@ ul {
 }
 
 #input-text {
-  width: 400px;
+  width: min(400px, 90%);
   margin-bottom: 10px;
+  font-family: inherit;
   font-size: 1.2rem;
-}
-
-input[type='text'] {
+  resize: vertical;
   border: solid 1px #808080;
 }
 
