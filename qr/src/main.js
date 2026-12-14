@@ -16,6 +16,11 @@
       elemError.textContent = '';
       elemText.removeAttribute('aria-invalid');
 
+      if (elemText.value === '') {
+        elemQrcode.replaceChildren();
+        return;
+      }
+
       try {
         const image = createQrcodeImage({
           text: elemText.value,
