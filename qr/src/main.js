@@ -3,9 +3,14 @@
     const elemText = document.getElementById('input-text');
     const elemQrcode = document.getElementById('qrcode');
     elemText.addEventListener('input', update, false);
+    // 履歴移動では pageshow の後にフォームの値が復元されることがある。
+    window.addEventListener('pageshow', () => setTimeout(update, 0));
+    let renderedText;
     update();
 
     function update() {
+      if (renderedText === elemText.value) return;
+      renderedText = elemText.value;
       const elemError = document.getElementById('error-message');
       elemError.hidden = true;
       elemError.textContent = '';
