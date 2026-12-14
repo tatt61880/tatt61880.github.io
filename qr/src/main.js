@@ -58,10 +58,7 @@
     function createCanvas() {
       const canvasElem = document.createElement('canvas');
       const qrcode = new window.QRCode(settings.typeNumber, settings.correctLevel);
-      // qrcode.jsは文字コードの下位8ビットを書き込むため、UTF-8の各バイトを1文字ずつ渡す。
-      const bytes = new TextEncoder().encode(settings.text);
-      const byteString = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('');
-      qrcode.addData(byteString);
+      qrcode.addText(settings.text);
       qrcode.make();
 
       const margin = 4;

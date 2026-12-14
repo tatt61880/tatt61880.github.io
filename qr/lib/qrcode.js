@@ -43,6 +43,19 @@
   // QRCode
   // ---------------------------------------------------------------------
 
+  // 型番の選択と実際の書き込みで同じヘッダーを使う。
+  function writeSegments(buffer, typeNumber, dataList) {
+    for (const data of dataList) {
+      if (data.utf8) {
+        buffer.put(7, 4); // ECI
+        buffer.put(26, 8); // UTF-8
+      }
+      buffer.put(data.mode, 4);
+      buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber));
+      data.write(buffer);
+    }
+  }
+
   function QRCode(typeNumber, errorCorrectLevel) {
     this.typeNumber = typeNumber;
     this.errorCorrectLevel = errorCorrectLevel;
@@ -53,6 +66,14 @@
   }
 
   QRCode.prototype = {
+    addText(text) {
+      const bytes = new TextEncoder().encode(text);
+      const data = new QR8bitByte(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''));
+      data.utf8 = bytes.length !== text.length;
+      this.dataList.push(data);
+      this.dataCache = null;
+    },
+
     addData(data) {
       const newData = new QR8bitByte(data);
       this.dataList.push(newData);
@@ -83,12 +104,7 @@
             totalDataCount += rsBlocks[i].dataCount;
           }
 
-          for (let i = 0; i < this.dataList.length; i++) {
-            const data = this.dataList[i];
-            buffer.put(data.mode, 4);
-            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber));
-            data.write(buffer);
-          }
+          writeSegments(buffer, typeNumber, this.dataList);
           if (buffer.getLengthInBits() <= totalDataCount * 8)
             break;
         }
@@ -354,12 +370,7 @@
     const rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
     const buffer = new QRBitBuffer();
 
-    for (let i = 0; i < dataList.length; i++) {
-      const data = dataList[i];
-      buffer.put(data.mode, 4);
-      buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber));
-      data.write(buffer);
-    }
+    writeSegments(buffer, typeNumber, dataList);
 
     // calc num max data.
     let totalDataCount = 0;
