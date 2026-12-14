@@ -43,6 +43,39 @@
   // QRCode
   // ---------------------------------------------------------------------
 
+  const alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+
+  function textSegment(text) {
+    // 誤り訂正レベルL・型番40の数字モードでも7089桁が上限。
+    if (text.length > 7089) throw new Error('code length overflow.');
+    const numeric = /^[0-9]+$/.test(text);
+    if (numeric || (text.length && Array.from(text).every((c) => alphabet.includes(c)))) {
+      return {
+        mode: numeric ? QRMode.MODE_NUMBER : QRMode.MODE_ALPHA_NUM,
+        getLength: () => text.length,
+        write(buffer) {
+          if (numeric) {
+            for (let i = 0; i < text.length; i += 3) {
+              const group = text.slice(i, i + 3);
+              buffer.put(Number(group), group.length * 3 + 1);
+            }
+          } else {
+            for (let i = 0; i < text.length; i += 2) {
+              const first = alphabet.indexOf(text[i]);
+              if (i + 1 < text.length) buffer.put(45 * first + alphabet.indexOf(text[i + 1]), 11);
+              else buffer.put(first, 6);
+            }
+          }
+        }
+      };
+    }
+
+    const bytes = new TextEncoder().encode(text);
+    const data = new QR8bitByte(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''));
+    data.utf8 = bytes.length !== text.length;
+    return data;
+  }
+
   // 型番の選択と実際の書き込みで同じヘッダーを使う。
   function writeSegments(buffer, typeNumber, dataList) {
     for (const data of dataList) {
@@ -67,10 +100,7 @@
 
   QRCode.prototype = {
     addText(text) {
-      const bytes = new TextEncoder().encode(text);
-      const data = new QR8bitByte(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''));
-      data.utf8 = bytes.length !== text.length;
-      this.dataList.push(data);
+      this.dataList.push(textSegment(text));
       this.dataCache = null;
     },
 
