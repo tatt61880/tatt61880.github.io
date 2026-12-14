@@ -58,5 +58,8 @@ input[type='text'] {
 #qrcode img {
   max-width: 100%;
   height: auto;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  image-rendering: pixelated;
   border: 1px solid #000088;
 }
