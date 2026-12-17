@@ -13,6 +13,17 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tatt61880.github.io/">
 
+  <script>
+    const qrMode = {
+      '?qrT': 'line',
+      '?qrZ': 'point',
+      '?qrO': 'special',
+    }[window.location.search];
+    if (qrMode !== undefined) {
+      window.location.replace(`./symmetry-puzzle/?mode=${qrMode}&num=0`);
+    }
+  </script>
+
   <link rel="shortcut icon" href="./images/favicon.png?2026.01.01">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png?2026.01.01">
 
