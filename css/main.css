@@ -93,7 +93,7 @@ h1 {
   display: inline-block;
 }
 
-#pinwheel {
+#logo-animation {
   position: absolute;
   top: 0;
   left: 0;
@@ -104,12 +104,12 @@ h1 {
   pointer-events: none;
 }
 
-#pinwheel rect {
+#logo-animation > rect {
   pointer-events: all;
   fill: white;
 }
 
-#pinwheel path {
+#logo-animation path {
   stroke: white;
   stroke-linejoin: round;
 }
