@@ -13,6 +13,16 @@ body {
 }
 
 #contents {
+  --logo-blue: #7dceeb;
+  --logo-blue-bg: #e5ffff;
+  --logo-purple: #9c98ea;
+  --logo-purple-bg: #eee8ff;
+  --logo-green: #66cba8;
+  --logo-green-bg: #dcfaec;
+  --logo-orange: #f39a81;
+  --logo-orange-bg: #ffe5dc;
+
+  position: relative;
   box-sizing: border-box;
   width: 100%;
   max-width: 1200px;
@@ -41,9 +51,67 @@ h1 {
   font-size: 1.4rem;
 }
 
-h1 img {
-  flex-shrink: 0;
-  image-rendering: pixelated;
+#logo {
+  position: relative;
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  color: var(--logo-blue);
+  appearance: none;
+  background-color: var(--logo-blue-bg);
+  border: 0;
+  border-radius: 0;
+}
+
+#logo:enabled {
+  cursor: pointer;
+}
+
+#logo:focus-visible {
+  outline: 2px solid #2457c5;
+  outline-offset: -2px;
+}
+
+#logo::before {
+  position: absolute;
+  inset: -9px;
+  content: '';
+  background-color: var(--next-bg);
+  border-radius: 50%;
+  transform: scale(var(--spread, 0));
+}
+
+#logo svg {
+  position: relative;
+  display: block;
+  fill: currentcolor;
+}
+
+.logo-t {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+}
+
+#pinwheel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  max-height: 100%;
+  pointer-events: none;
+}
+
+#pinwheel rect {
+  pointer-events: all;
+  fill: white;
+}
+
+#pinwheel path {
+  stroke: white;
+  stroke-linejoin: round;
 }
 
 h2 {
