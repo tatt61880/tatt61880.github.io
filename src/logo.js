@@ -3,6 +3,7 @@
 
   const logo = document.getElementById('logo');
   const header = logo.closest('header');
+  const pageTitle = header.querySelector('.page-title');
   const icon = logo.querySelector('svg');
   const sources = [icon, ...header.querySelectorAll('.logo-t')];
   const colors = ['blue', 'purple', 'green', 'orange'].map((name) => ({
@@ -30,11 +31,25 @@
   }
 
   // タイトルが折り返されても、リンク先の見出しがヘッダーに隠れないようにする。
-  function updateScrollPadding() {
-    document.documentElement.style.scrollPaddingTop = `${header.offsetHeight}px`;
+  function updateHeaderHeight() {
+    document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
   }
-  updateScrollPadding();
-  new ResizeObserver(updateScrollPadding).observe(header);
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(header);
+
+  // ページ先頭ではリンクを外し、タイトルを通常の見出しに戻す。
+  function updateTitleLink() {
+    const scrolled = window.scrollY > 0;
+    if (pageTitle.hasAttribute('href') === scrolled) return;
+    if (scrolled) {
+      pageTitle.setAttribute('href', '#contents');
+    } else {
+      pageTitle.removeAttribute('href');
+    }
+  }
+  updateTitleLink();
+  window.addEventListener('scroll', updateTitleLink);
+  window.addEventListener('pageshow', updateTitleLink);
 
   logo.disabled = false;
   logo.addEventListener('click', play);
