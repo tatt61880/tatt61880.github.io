@@ -37,19 +37,18 @@
   updateHeaderHeight();
   new ResizeObserver(updateHeaderHeight).observe(header);
 
-  // ページ先頭ではリンクを外し、タイトルを通常の見出しに戻す。
+  // スクロール後だけ href="" を付け、別タブでも同じページの先頭を開けるようにする。
   function updateTitleLink() {
-    const scrolled = window.scrollY > 0;
-    if (pageTitle.hasAttribute('href') === scrolled) return;
-    if (scrolled) {
-      pageTitle.setAttribute('href', '#contents');
-    } else {
-      pageTitle.removeAttribute('href');
-    }
+    pageTitle.toggleAttribute('href', window.scrollY > 0);
   }
   updateTitleLink();
   window.addEventListener('scroll', updateTitleLink);
   window.addEventListener('pageshow', updateTitleLink);
+  pageTitle.addEventListener('click', (event) => {
+    if (!pageTitle.hasAttribute('href') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.scrollTo({ top: 0 });
+  });
 
   logo.disabled = false;
   logo.addEventListener('click', play);
