@@ -1,10 +1,10 @@
 (function () {
   'use strict';
 
-  const contents = document.getElementById('contents');
   const logo = document.getElementById('logo');
+  const header = logo.closest('header');
   const icon = logo.querySelector('svg');
-  const sources = [icon, ...document.querySelectorAll('.logo-t')];
+  const sources = [icon, ...header.querySelectorAll('.logo-t')];
   const colors = ['blue', 'purple', 'green', 'orange'].map((name) => ({
     color: `var(--logo-${name})`,
     background: `var(--logo-${name}-bg)`,
@@ -29,6 +29,13 @@
     return x * x * (3 - 2 * x);
   }
 
+  // タイトルが折り返されても、リンク先の見出しがヘッダーに隠れないようにする。
+  function updateScrollPadding() {
+    document.documentElement.style.scrollPaddingTop = `${header.offsetHeight}px`;
+  }
+  updateScrollPadding();
+  new ResizeObserver(updateScrollPadding).observe(header);
+
   logo.disabled = false;
   logo.addEventListener('click', play);
 
@@ -48,15 +55,15 @@
   function play() {
     if (layer.isConnected) return;
 
-    const box = contents.getBoundingClientRect();
-    const header = logo.closest('header').getBoundingClientRect();
-    const room = Math.min(window.innerHeight, box.bottom) - header.bottom;
+    // スクロール位置にかかわらず、ヘッダーの左上を描画の原点にする。
+    const box = header.getBoundingClientRect();
+    const room = window.innerHeight - box.height;
     const cell = Math.min(box.width / 7.65, (room - 12) / 6.2, 64);
     if (cell <= 0) return;
     const rowWidth = Math.min(box.width, cell * 8.5);
     const pitch = rowWidth * 0.227;
     const cx = box.width / 2;
-    const cy = header.height + Math.min(room * 0.48, cell * 5.6);
+    const cy = box.height + Math.min(room * 0.48, cell * 5.6);
     const origins = sources.map((element) => {
       const { left, top, width, height } = element.getBoundingClientRect();
       return { x: left + width / 2 - box.left, y: top + height / 2 - box.top, width };
@@ -72,15 +79,16 @@
     });
     const next = colors[(completed + 1) % colors.length];
     const animation = animations[completed % animations.length];
-    const { draw, duration, still } = animation({ stage, pieces, row, cx, cy, cell, pitch, headerHeight: header.height });
+    const { draw, duration, still } = animation({ stage, pieces, row, cx, cy, cell, pitch, headerHeight: box.height });
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const controller = new AbortController();
     const { signal } = controller;
     let frame;
 
-    cover.setAttribute('y', header.height);
+    layer.setAttribute('height', window.innerHeight);
+    cover.setAttribute('y', box.height);
     layer.replaceChildren(cover, stage);
-    contents.append(layer);
+    header.append(layer);
     icon.style.opacity = '0';
     logo.style.setProperty('--next-bg', next.background);
     cover.addEventListener('click', cancel, { signal });
