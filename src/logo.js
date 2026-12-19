@@ -72,7 +72,7 @@
     });
     const next = colors[(completed + 1) % colors.length];
     const animation = animations[completed % animations.length];
-    const { draw, duration, still } = animation({ stage, pieces, row, cx, cy, cell, pitch });
+    const { draw, duration, still } = animation({ stage, pieces, row, cx, cy, cell, pitch, headerHeight: header.height });
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const controller = new AbortController();
     const { signal } = controller;
@@ -252,15 +252,16 @@
     }
   }
 
-  function leapfrog({ stage, pieces, row, cy, pitch }) {
-    const floor = cy + 0.465 * pitch;
+  function leapfrog({ stage, pieces, row, cy, pitch, headerHeight }) {
+    // 画面が横長でも、前転中に上を向く縦棒が見出しにかからないようにする。
+    const floor = Math.max(cy + 0.465 * pitch, headerHeight + 2.2 * pitch);
     // 踏み切り、着地、跳ぶ高さ、着地時の縮み具合。
     const jumps = [
       [910, 1360, 0.87, 0.215],
       [1480, 1980, 1.1, 0.215],
       [2100, 2725, 1.68, 0.27],
     ];
-    const landing = jumps.at(-1)[1];
+    const [lastTakeoff, landing] = jumps.at(-1);
     const returnAt = landing + 755;
     const duration = returnAt + 700;
     const parabola = (u) => 4 * u * (1 - u);
@@ -289,10 +290,10 @@
               stretch -= squash * arc(t, end, end + 120);
             }
 
-            // 最後の着地で足元と横棒の右端が同時に接地する45度まで傾き、一拍おいて跳ね起きる。
+            // 前転の勢いで着地前から傾き、横棒の右端が地面に着く45度で一拍おいて跳ね起きる。
             const after = t - landing;
-            const tip = progress(after, 55, 235);
-            pose.angle = 45 * (tip * tip * (2 - tip) - ease(after, 435, 655)) - 5 * arc(after, 235, 335);
+            const tip = progress(after, -150, 170);
+            pose.angle = 45 * (tip * tip * (2 - tip) - ease(after, 435, 655)) - 5 * arc(after, 170, 270);
             height += 0.18 * parabola(progress(after, 418, 670));
             stretch -= 0.1 * arc(after, 670, 750);
           } else if (!returning) {
@@ -308,18 +309,29 @@
           pose.sx = 1 - 0.44 * (stretch - 1);
           pose.sy *= stretch;
           const shadowWidth = pitch * 0.216 * pose.sx;
+          const tilt = (pose.angle * Math.PI) / 180;
           let bottom = stretch;
-          if (pose.angle > 0) {
-            const angle = (pose.angle * Math.PI) / 180;
-            const sin = Math.sin(angle);
+          if (tilt > 0) {
+            const sin = Math.sin(tilt);
             pose.x += 0.5 * pose.unit * sin;
 
             // 傾きに応じて、縦棒の足元と横棒の右端のうち低い方を接地点にする。
-            const foot = 0.5 * pose.sx * sin + pose.sy * Math.cos(angle);
+            const foot = 0.5 * pose.sx * sin + pose.sy * Math.cos(tilt);
             const arm = 1.5 * pose.sx * sin;
             bottom = Math.max(foot, arm);
           }
           pose.y += (1 - bottom) * pose.unit - height * pitch;
+
+          // 最後のジャンプだけ、Tの重心（中心より1/4マス上）を軸に前方へ1回転する。
+          if (i === 0 && t > lastTakeoff && t < landing) {
+            const u = progress(t, lastTakeoff, landing);
+            pose.angle += 360 * mix(u, ease(u, 0, 1), 0.45);
+            const angle = (pose.angle * Math.PI) / 180;
+            const offset = 0.25 * pose.unit * pose.sy;
+            pose.x += offset * (Math.sin(tilt) - Math.sin(angle));
+            pose.y += offset * (Math.cos(angle) - Math.cos(tilt));
+          }
+
           piece.shadow.setAttribute('cx', pose.x);
           piece.shadow.setAttribute('rx', shadowWidth / (1 + height));
           piece.shadow.setAttribute('opacity', (0.27 * ease(pose.flight, 0.5, 0.89)) / (1 + height));
