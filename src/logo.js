@@ -242,13 +242,15 @@
 
   function leapfrog({ stage, pieces, row, cy, pitch }) {
     const floor = cy + 0.465 * pitch;
-    const duration = 3830;
     // 踏み切り、着地、跳ぶ高さ、着地時の縮み具合。
     const jumps = [
       [910, 1360, 0.87, 0.215],
       [1480, 1980, 1.1, 0.215],
-      [2100, 2680, 1.44, 0.27],
+      [2100, 2725, 1.68, 0.27],
     ];
+    const landing = jumps.at(-1)[1];
+    const returnAt = landing + 755;
+    const duration = returnAt + 700;
     const parabola = (u) => 4 * u * (1 - u);
     for (const piece of pieces) {
       piece.shadow = svg('ellipse', { fill: piece.color, cy: floor + pitch * 0.319, ry: pitch * 0.029 });
@@ -257,7 +259,7 @@
     return { draw, duration, still: 1730 };
 
     function draw(t) {
-      const returning = t >= 3130;
+      const returning = t >= returnAt;
       row(
         Math.min(t, duration - t),
         returning,
@@ -274,8 +276,13 @@
               stretch += 0.078 * arc(u, 0, 0.33) + 0.062 * arc(u, 0.69, 1) - 0.038 * arc(u, 0.33, 0.69);
               stretch -= squash * arc(t, end, end + 120);
             }
-            height += 0.105 * parabola(progress(t, 2800, 2970));
-            stretch -= 0.071 * arc(t, 2970, 3055);
+
+            // 最後の着地で前にコケ、少し弾んでから一拍おいて跳ね起きる。
+            const after = t - landing;
+            const tip = progress(after, 55, 235);
+            pose.angle = 90 * (tip * tip * (2 - tip) - ease(after, 435, 655)) - 10 * arc(after, 235, 335);
+            height += 0.18 * parabola(progress(after, 418, 670));
+            stretch -= 0.1 * arc(after, 670, 750);
           } else if (!returning) {
             // 残りのTは順にかがんで左へくぐり、少し跳ねて戻る。
             const [start, end] = jumps[i - 1];
@@ -285,11 +292,26 @@
             height += 0.08 * parabola(progress(t, end - 4, end + 155));
             stretch += 0.048 * arc(t, end - 30, end + 62) - 0.06 * arc(t, end + 155, end + 249);
           }
-          pose.y += (1 - stretch) * pose.unit - height * pitch;
+
           pose.sx = 1 - 0.44 * (stretch - 1);
           pose.sy *= stretch;
+          const shadowWidth = pitch * 0.216 * pose.sx;
+          let bottom = stretch;
+          if (pose.angle > 0) {
+            const angle = (pose.angle * Math.PI) / 180;
+            const sin = Math.sin(angle);
+            pose.x += 0.5 * pose.unit * sin;
+            pose.sx *= 1 - 0.38 * sin * sin;
+            pose.sy *= 1 + 0.3 * sin * sin;
+
+            // 傾きに応じて、縦棒の足元と横棒の右端のうち低い方を接地点にする。
+            const foot = 0.5 * pose.sx * sin + pose.sy * Math.cos(angle);
+            const arm = 1.5 * pose.sx * sin;
+            bottom = Math.max(foot, arm);
+          }
+          pose.y += (1 - bottom) * pose.unit - height * pitch;
           piece.shadow.setAttribute('cx', pose.x);
-          piece.shadow.setAttribute('rx', (pitch * 0.216 * pose.sx) / (1 + height));
+          piece.shadow.setAttribute('rx', shadowWidth / (1 + height));
           piece.shadow.setAttribute('opacity', (0.27 * ease(pose.flight, 0.5, 0.89)) / (1 + height));
         },
         floor,
