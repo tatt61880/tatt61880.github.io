@@ -139,19 +139,19 @@ a {
   text-underline-offset: 0.15em;
 }
 
-a:is([href^='https://'], [href^='http://']) {
+a[target='_blank'] {
   display: inline-flex;
   gap: 0.2em;
   align-items: center;
   max-width: 100%;
 }
 
-a:is([href^='https://'], [href^='http://'])::after {
+a[target='_blank']::after {
   content: '↗';
 }
 
 @supports (mask: none) {
-  a:is([href^='https://'], [href^='http://'])::after {
+  a[target='_blank']::after {
     flex: none;
     width: 1em;
     height: 1em;
@@ -216,41 +216,57 @@ td a {
 }
 
 .profile {
-  display: flex;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 0.65em;
   align-items: center;
   padding-bottom: 8px;
   margin: 10px;
-  text-align: left;
 }
 
 .profile-icon {
-  flex-shrink: 0;
+  grid-row: span 2;
   width: 100px;
   height: auto;
 }
 
 .profile-name {
+  margin: 0;
   font-weight: bold;
 }
 
 .profile-links {
-  min-width: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 0.65em;
+  align-items: baseline;
+  margin: 0;
+  line-height: 1.5;
 }
 
-.profile-label {
-  display: inline-block;
-  min-width: 5.5em;
-  margin-right: 0.2em;
+.profile-links dt {
   text-align: right;
 }
 
-.profile-links p {
-  margin: 2px 0;
+.profile-links dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8em;
+  align-items: baseline;
+  margin: 0;
 }
 
-.profile-links a {
-  margin-left: 0.2em;
+@media (width <= 42em) {
+  .profile-icon {
+    grid-row: auto;
+    justify-self: end;
+    width: 56px;
+  }
+
+  .profile-links {
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+  }
 }
 
 a:hover {
@@ -303,33 +319,5 @@ a:focus-visible {
 
   td a {
     min-height: 44px;
-  }
-
-  .profile {
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-
-  .profile-links {
-    flex: 1 1 max-content;
-  }
-
-  .profile-label {
-    text-align: left;
-  }
-
-  .profile-links p:not(.profile-name) {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 0.25em;
-    justify-items: start;
-  }
-
-  .profile-links a {
-    grid-column: 2;
-  }
-
-  .profile-separator {
-    display: none;
   }
 }
