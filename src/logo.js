@@ -289,10 +289,10 @@
               stretch -= squash * arc(t, end, end + 120);
             }
 
-            // 最後の着地で前にコケ、少し弾んでから一拍おいて跳ね起きる。
+            // 最後の着地で足元と横棒の右端が同時に接地する45度まで傾き、一拍おいて跳ね起きる。
             const after = t - landing;
             const tip = progress(after, 55, 235);
-            pose.angle = 90 * (tip * tip * (2 - tip) - ease(after, 435, 655)) - 10 * arc(after, 235, 335);
+            pose.angle = 45 * (tip * tip * (2 - tip) - ease(after, 435, 655)) - 5 * arc(after, 235, 335);
             height += 0.18 * parabola(progress(after, 418, 670));
             stretch -= 0.1 * arc(after, 670, 750);
           } else if (!returning) {
