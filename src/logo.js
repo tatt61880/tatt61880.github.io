@@ -301,8 +301,6 @@
             const angle = (pose.angle * Math.PI) / 180;
             const sin = Math.sin(angle);
             pose.x += 0.5 * pose.unit * sin;
-            pose.sx *= 1 - 0.38 * sin * sin;
-            pose.sy *= 1 + 0.3 * sin * sin;
 
             // 傾きに応じて、縦棒の足元と横棒の右端のうち低い方を接地点にする。
             const foot = 0.5 * pose.sx * sin + pose.sy * Math.cos(angle);
