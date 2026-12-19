@@ -162,15 +162,21 @@
       [0.5, 1, 180],
       [1, -0.5, 90],
     ];
-    return { draw, duration: 3900, still: 1400 };
+    const spinStart = 1735;
+    const spinEnd = 2615;
+    const spinDuration = 1100;
+    const extra = spinDuration - (spinEnd - spinStart);
+    return { draw, duration: 3900 + extra, still: 1400 };
 
-    function draw(t) {
+    function draw(elapsed) {
+      // 回転中の拡縮も含めてこの区間だけを引き伸ばし、前後の動きの速さは保つ。
+      const t = elapsed - extra * progress(elapsed, spinStart, spinStart + spinDuration);
       const phase = Math.min(t, 1400) * (1 - progress(t, 2790, 3800));
       const fold = progress(phase, 750, 1200);
       const gap = 0.68 * (1 - ease(phase, 1210, 1390));
       // 450度回すと左→上→右→下→左。配置の切り替えと同時に角度を0度に戻す。
       const returning = t >= 2740;
-      const spin = returning ? 0 : -8 * ease(t, 1570, 1735) + 463 * ease(t, 1735, 2615) - 5 * ease(t, 2615, 2740);
+      const spin = returning ? 0 : -8 * ease(t, 1570, spinStart) + 463 * ease(t, spinStart, spinEnd) - 5 * ease(t, spinEnd, 2740);
       const size = 1 + 0.033 * arc(t, 1390, 1550) - 0.063 * arc(t, 1630, 2650) + 0.018 * arc(t, 2630, 2765);
       stage.setAttribute('transform', `translate(${cx} ${cy}) rotate(${spin}) scale(${size}) translate(${-cx} ${-cy})`);
       row(phase, returning, (_, i, pose) => {
