@@ -317,4 +317,19 @@ a:focus-visible {
   .profile-label {
     text-align: left;
   }
+
+  .profile-links p:not(.profile-name) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 0.25em;
+    justify-items: start;
+  }
+
+  .profile-links a {
+    grid-column: 2;
+  }
+
+  .profile-separator {
+    display: none;
+  }
 }
