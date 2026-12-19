@@ -32,6 +32,19 @@
   logo.disabled = false;
   logo.addEventListener('click', play);
 
+  // ?logo=3 なら通常の3回目と同じ色・動きで自動再生する。
+  const startAt = Number(new URLSearchParams(window.location.search).get('logo'));
+  if (Number.isInteger(startAt) && startAt >= 1 && startAt <= animations.length * colors.length) {
+    completed = startAt - 1;
+    setLogoColor(colors[completed % colors.length]);
+    requestAnimationFrame(play);
+  }
+
+  function setLogoColor({ color, background }) {
+    logo.style.color = color;
+    logo.style.backgroundColor = background;
+  }
+
   function play() {
     if (layer.isConnected) return;
 
@@ -90,8 +103,7 @@
       const t = now - start;
       if (t >= (reduced ? 1050 : duration)) {
         completed++;
-        logo.style.color = next.color;
-        logo.style.backgroundColor = next.background;
+        setLogoColor(next);
         cleanup();
         return;
       }
