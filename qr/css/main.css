@@ -63,3 +63,102 @@ ul {
   image-rendering: pixelated;
   border: 1px solid #000088;
 }
+
+footer {
+  container-type: inline-size;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #172849;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+footer h2 {
+  padding: 6px 12px;
+  margin: 0;
+  font-size: 1.125rem;
+  color: #000055;
+  background-color: #e1e7ff;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 0.65em;
+  align-items: center;
+  margin: 10px;
+}
+
+.profile-icon {
+  justify-self: end;
+}
+
+.profile-links {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  row-gap: 2px;
+  align-items: baseline;
+  margin: 0;
+  line-height: 1.8;
+}
+
+.profile-links dt {
+  text-align: right;
+}
+
+.profile-links dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8em;
+  align-items: baseline;
+  margin: 0;
+}
+
+.repo-owner {
+  font-size: 0.8em;
+}
+
+.profile-links a {
+  display: inline-flex;
+  gap: 0.2em;
+  align-items: center;
+  max-width: 100%;
+  color: #244da5;
+  text-underline-offset: 0.15em;
+}
+
+.profile-links a::after {
+  content: '↗';
+}
+
+@supports (mask: none) {
+  .profile-links a::after {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    content: '';
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.5 9v5.5h-11v-11H7m0 5.5 7.5-7.5m-5.5 0h5.5V7' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+}
+
+.profile-links a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.profile-links a:focus-visible {
+  outline: 3px solid #2457c5;
+  outline-offset: 3px;
+}
+
+@container (width < 19em) {
+  .profile-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-links dt {
+    text-align: left;
+  }
+}
