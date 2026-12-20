@@ -12,7 +12,7 @@
   "bugs": {
     "url": "https://github.com/tatt61880/tatt61880.github.io/issues"
   },
-  "homepage": "https://tatt61880.github.io/tatt61880.github.io/qr/",
+  "homepage": "https://tatt61880.github.io/qr/",
   "scripts": {
     "lint": "npm run eslint && npm run html-validate && npm run stylelint && npm run prettier",
     "eslint": "eslint eslint.config.js ./src/*.js --fix",
