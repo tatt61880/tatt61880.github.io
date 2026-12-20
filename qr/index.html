@@ -8,10 +8,10 @@
   <link rel="shortcut icon" href="./images/favicon.png?2023.10.27">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png?2023.10.27">
 
-  <link rel="stylesheet" href="./css/main.css?2026.04.25">
+  <link rel="stylesheet" href="./css/main.css?2026.12.20">
 
   <script defer src="./lib/qrcode.js?2026.12.20"></script>
-  <script defer src="./src/main.js?2026.04.25"></script>
+  <script defer src="./src/main.js?2026.12.20"></script>
 </head>
 
 <body>
@@ -32,6 +32,13 @@
       <p id="error-message" role="alert" hidden></p>
 
       <div id="qrcode"></div>
+      <div id="actions" hidden>
+        <button type="button" id="expand" aria-haspopup="dialog">拡大表示</button>
+        <a id="save">PNG保存</a>
+      </div>
+      <dialog id="preview" aria-label="QRコードの拡大表示">
+        <form method="dialog"><button type="submit">閉じる</button></form>
+      </dialog>
     </div>
 
     <footer>

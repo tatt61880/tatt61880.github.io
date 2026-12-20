@@ -1,5 +1,9 @@
 (function () {
   window.onload = function () {
+    const actions = document.getElementById('actions');
+    const preview = document.getElementById('preview');
+    const save = document.getElementById('save');
+    document.getElementById('expand').addEventListener('click', () => preview.showModal());
     const elemText = document.getElementById('input-text');
     const elemQrcode = document.getElementById('qrcode');
     elemText.addEventListener('input', update, false);
@@ -11,6 +15,10 @@
     function update() {
       if (renderedText === elemText.value) return;
       renderedText = elemText.value;
+      if (preview.open) preview.close();
+      preview.querySelector('img')?.remove();
+      actions.hidden = true;
+      save.removeAttribute('href');
       const elemError = document.getElementById('error-message');
       elemError.hidden = true;
       elemError.textContent = '';
@@ -28,6 +36,10 @@
           height: 300,
         });
         elemQrcode.replaceChildren(image);
+        preview.append(image.cloneNode());
+        save.href = image.src;
+        save.download = 'qrcode.png';
+        actions.hidden = false;
       } catch (error) {
         elemQrcode.replaceChildren();
         elemText.setAttribute('aria-invalid', 'true');
