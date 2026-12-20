@@ -47,6 +47,11 @@
   pageTitle.addEventListener('click', (event) => {
     if (!pageTitle.hasAttribute('href') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    const url = new URL(location.href);
+    url.hash = '';
+    if (url.href !== location.href) {
+      history.replaceState(history.state, '', url);
+    }
     window.scrollTo({ top: 0 });
   });
 
