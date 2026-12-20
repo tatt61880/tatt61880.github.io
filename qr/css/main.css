@@ -13,9 +13,54 @@ body {
   background-color: #ffffff;
 }
 
-h1 img {
-  flex-shrink: 0;
+#logo {
+  flex: none;
+  padding: 0;
+  appearance: none;
+  background: white;
+  border: 0;
+  border-radius: 0;
+}
+
+#logo:enabled {
+  cursor: pointer;
+}
+
+#logo:focus-visible {
+  outline: 2px solid #2457c5;
+  outline-offset: -2px;
+}
+
+#logo img {
+  display: block;
   image-rendering: pixelated;
+}
+
+#logo-animation {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+  z-index: 2;
+  max-width: inherit;
+  padding: 0;
+  margin: auto;
+  background: white;
+}
+
+#logo-animation canvas {
+  position: absolute;
+  top: calc(-1 * var(--header-height));
+  left: 0;
+  pointer-events: none;
+}
+
+#logo-link {
+  position: relative;
+  padding: 8px;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  color: #244da5;
+  text-underline-offset: 0.2em;
 }
 
 div {
@@ -58,7 +103,7 @@ ul {
 }
 
 #save,
-button {
+button:not(#logo) {
   box-sizing: border-box;
   padding: 8px 14px;
   font: inherit;
@@ -72,7 +117,7 @@ button {
 }
 
 #save:active,
-button:active {
+button:not(#logo):active {
   background-color: #c0cbff;
 }
 

@@ -9,21 +9,28 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png?2023.10.27">
 
   <link rel="stylesheet" href="../css/header.css">
-  <link rel="stylesheet" href="./css/main.css?2026.12.20">
+  <link rel="stylesheet" href="./css/main.css?2026.12.20.2">
 
   <script defer src="../src/header.js"></script>
   <script defer src="./lib/qrcode.js?2026.12.20"></script>
   <script defer src="./src/main.js?2026.12.20"></script>
+  <script defer src="./src/logo.js"></script>
 </head>
 
 <body>
   <div id="contents">
     <header>
       <h1>
-        <img src="./images/favicon.png?2023.10.27" alt="" width="40" height="40">
+        <button type="button" id="logo" aria-label="ロゴのアニメーションを再生" disabled>
+          <img src="./images/favicon.png?2023.10.27" alt="" width="40" height="40">
+        </button>
         <a class="page-title">QRコード作成ツール</a>
       </h1>
     </header>
+    <div id="logo-animation" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <a id="logo-link" href="https://tatt61880.github.io/" target="_blank" rel="noopener noreferrer" hidden>tatt61880.github.io ↗</a>
+    </div>
     <ul>
       <li>QRコードは株式会社デンソーウェーブの登録商標です</li>
       <li>日本語・絵文字に対応しています（UTF-8）</li>
