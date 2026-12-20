@@ -4,6 +4,7 @@ html {
   --header-height: 42px;
 
   touch-action: manipulation;
+  scroll-padding-top: calc(var(--header-height) + 6px);
 }
 
 body {
@@ -146,7 +147,7 @@ h2 {
 main h2 {
   padding: 4px 10px;
   margin-bottom: 8px;
-  scroll-margin-top: calc(var(--header-height) + 10px);
+  scroll-margin-top: 4px;
   background-color: #e1e7ff;
   border-left: 5px solid #8296e0;
 }
@@ -160,9 +161,8 @@ a {
 }
 
 /* ヘッダー内のリンクにフォーカスしただけで先頭へ移動しないようにする。 */
-main a,
-footer a {
-  scroll-margin-top: var(--header-height);
+html:has(header :focus) {
+  scroll-padding-top: 0;
 }
 
 a[target='_blank'] {
