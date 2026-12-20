@@ -16,8 +16,8 @@ tatt61880 が公開しているパズル、ツール、数学・可視化、競�
 
 [qr/index.html](qr/index.html) の入力欄に文字列を入れると、ブラウザ内でQRコードの画像が更新されます。日本語や絵文字にも対応しています。
 
-- [qr/src/main.js](qr/src/main.js) で入力、UTF-8への変換、画像の描画、エラー表示を処理します。
-- [qr/lib/qrcode.js](qr/lib/qrcode.js) は Kazuhiko Arase 氏の QRCode for JavaScript（MITライセンス）です。文字コードの下位8ビットを使うため、呼び出し側でUTF-8の各バイトを1文字ずつ渡しています。
+- [qr/src/main.js](qr/src/main.js) で入力、画像の描画、エラー表示を処理します。
+- [qr/lib/qrcode.js](qr/lib/qrcode.js) は Kazuhiko Arase 氏の QRCode for JavaScript（MITライセンス）です。数字・英数字・UTF-8のバイト列を入力に応じて符号化します。混在する文字列でも、18桁以上連続する半角数字は数字モードで符号化します。
 
 変換処理を変更したら、`こんにちは🌸` などを入力して読み取り結果を確認します。長すぎる入力でエラーが表示された後、短い文字列に戻すと画像が再表示されることも確認します。
 

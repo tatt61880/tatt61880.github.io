@@ -28,3 +28,11 @@ test('UTF-8のECIを容量と出力に含め、ASCII入力と改行をそのま�
   assert.equal(encode('あ'.repeat(5) + 'xy').typeNumber, 2);
   assert.equal(encode('123\n').dataCache[0] >> 4, 4);
 });
+
+test('長い数字列は改行や日本語の見出しと分けて符号化する', () => {
+  const digits = '1'.repeat(3000);
+  for (const text of [digits + '\n', '番号：' + digits]) {
+    assert.equal(encode(text).typeNumber, 25);
+  }
+  assert.throws(() => encode('1'.repeat(7090)), /code length overflow/);
+});

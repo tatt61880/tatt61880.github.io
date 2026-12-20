@@ -46,8 +46,6 @@
   const alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
 
   function textSegment(text) {
-    // 誤り訂正レベルL・型番40の数字モードでも7089桁が上限。
-    if (text.length > 7089) throw new Error('code length overflow.');
     const numeric = /^[0-9]+$/.test(text);
     if (numeric || (text.length && Array.from(text).every((c) => alphabet.includes(c)))) {
       return {
@@ -100,7 +98,12 @@
 
   QRCode.prototype = {
     addText(text) {
-      this.dataList.push(textSegment(text));
+      // 誤り訂正レベルL・型番40の数字モードでも7089桁が上限。
+      if (text.length > 7089) throw new Error('code length overflow.');
+      // 18桁なら英数字モードより39ビット短くなり、区間を分けるコストも賄える。
+      for (const part of text.split(/([0-9]{18,})/)) {
+        if (part || !text) this.dataList.push(textSegment(part));
+      }
       this.dataCache = null;
     },
 
