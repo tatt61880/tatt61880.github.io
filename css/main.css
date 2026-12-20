@@ -1,12 +1,5 @@
 @charset "UTF-8";
 
-html {
-  --header-height: 42px;
-
-  touch-action: manipulation;
-  scroll-padding-top: calc(var(--header-height) + 6px);
-}
-
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -34,13 +27,6 @@ body {
   background-color: white;
 }
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
-h1,
 h2,
 h3,
 h4 {
@@ -50,26 +36,6 @@ h4 {
   color: #000055;
   overflow-wrap: break-word;
   background-color: #c0cbff;
-}
-
-h1 {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding: 1px;
-  font-size: 1.4rem;
-}
-
-.page-title {
-  display: flex;
-  align-items: center;
-  align-self: stretch;
-  color: inherit;
-  text-decoration: none;
-}
-
-.page-title:focus-visible {
-  outline-offset: -2px;
 }
 
 #logo {
@@ -158,11 +124,6 @@ table + h2 {
 
 a {
   text-underline-offset: 0.15em;
-}
-
-/* ヘッダー内のリンクにフォーカスしただけで先頭へ移動しないようにする。 */
-html:has(header :focus) {
-  scroll-padding-top: 0;
 }
 
 a[target='_blank'] {

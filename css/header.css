@@ -1,0 +1,46 @@
+@charset "UTF-8";
+
+html {
+  --header-height: 42px;
+
+  touch-action: manipulation;
+  scroll-padding-top: calc(var(--header-height) + 6px);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+header h1 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 1px;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  line-height: 1.3;
+  color: #000055;
+  overflow-wrap: anywhere;
+  background-color: #c0cbff;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-title:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ヘッダー内のリンクにフォーカスしただけで先頭へ移動しないようにする。 */
+html:has(header :focus) {
+  scroll-padding-top: 0;
+}
