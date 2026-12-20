@@ -1,5 +1,6 @@
 (function () {
-  window.onload = function () {
+  // defer で読み込み、作者画像の到着を待たずに入力を受け付ける。
+  function init() {
     const actions = document.getElementById('actions');
     const preview = document.getElementById('preview');
     const save = document.getElementById('save');
@@ -51,7 +52,8 @@
         elemError.hidden = false;
       }
     }
-  };
+  }
+  init();
 
   function createQrcodeImage(options) {
     if (typeof options === 'string') {
