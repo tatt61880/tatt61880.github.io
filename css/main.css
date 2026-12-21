@@ -164,7 +164,7 @@ tr:nth-child(odd) {
 th,
 td {
   padding: 6px 8px;
-  vertical-align: top;
+  vertical-align: middle;
   border: 1px solid #9aa6cf;
 }
 
@@ -181,10 +181,6 @@ td {
 
 th:first-child {
   width: 36%;
-}
-
-td:first-child {
-  vertical-align: middle;
 }
 
 img.favicon {
