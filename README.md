@@ -21,6 +21,10 @@ tatt61880 が公開しているパズル、ツール、数学・可視化、競�
 
 変換処理を変更したら、`こんにちは🌸` などを入力して読み取り結果を確認します。長すぎる入力でエラーが表示された後、短い文字列に戻すと画像が再表示されることも確認します。
 
+## 作者欄のロゴ
+
+[X](https://about.x.com/ja/who-we-are/brand-toolkit)、[Bluesky](https://bsky.social/about/support/icons)、[GitHub](https://brand.github.com/foundations/logo) のロゴの権利は各社に帰属します。
+
 ## 動作確認と公開
 
 トップページとQRコード作成ツールでは、スクロール中もヘッダーが画面上部に残ります。

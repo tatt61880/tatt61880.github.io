@@ -198,63 +198,19 @@ td a {
   min-height: 32px;
 }
 
-.profile {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 4px 0.65em;
-  align-items: center;
-  padding-bottom: 8px;
-  margin: 10px;
-}
-
-.profile-icon {
-  grid-row: span 2;
-  width: 100px;
-  height: auto;
-}
-
 .profile-name {
   margin: 0;
   font-weight: bold;
 }
 
-.profile-links {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 2px 0.65em;
-  align-items: baseline;
-  margin: 0;
-  line-height: 1.5;
-}
-
-.profile-links dt {
-  text-align: right;
-  text-rendering: geometricprecision;
-}
-
-.profile-links .former-name {
-  margin-inline-start: 0.1em;
-  font-size: 0.65em;
-}
-
-.profile-links dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.8em;
-  align-items: baseline;
-  margin: 0;
-}
-
-@media (width <= 42em) {
+@media (width > 42em) {
   .profile-icon {
-    grid-row: auto;
-    justify-self: end;
-    width: 56px;
+    grid-row: span 2;
+    width: 100px;
   }
 
   .profile-links {
-    grid-template-columns: subgrid;
-    grid-column: 1 / -1;
+    grid-column: 2;
   }
 }
 
