@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="./css/main.css">
   <script defer src="./src/header.js"></script>
   <script defer src="./src/logo.js"></script>
+  <script defer src="./src/author.js"></script>
 </head>
 
 <body>
@@ -305,7 +306,9 @@
       <h2>このページの作者</h2>
 
       <div class="profile">
-        <img class="profile-icon" src="./images/tatt61880.png?2026.12.14" alt="Tattアイコン">
+        <button type="button" class="profile-icon" aria-label="頭上のキャラクターにズームするアニメーションを再生" aria-haspopup="dialog" disabled>
+          <img src="./images/tatt61880.png?2026.12.14" width="100" height="100" alt="">
+        </button>
         <p class="profile-name">Tatt<wbr>（たっと）</p>
 
         <ul class="profile-links">
@@ -333,6 +336,10 @@
       </div>
     </footer>
   </div>
+
+  <dialog id="author-animation" aria-label="頭の上の小さなキャラクターへズームし、8色を一巡して元に戻ります">
+    <button type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
+  </dialog>
 </body>
 
 </html>

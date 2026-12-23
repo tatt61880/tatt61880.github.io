@@ -198,6 +198,57 @@ td a {
   min-height: 32px;
 }
 
+.profile-icon,
+#author-animation button {
+  display: block;
+  padding: 0;
+  appearance: none;
+  touch-action: manipulation;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.profile-icon:enabled {
+  cursor: pointer;
+}
+
+.profile-icon img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#author-animation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background-color: transparent;
+  border: 0;
+}
+
+#author-animation::backdrop {
+  background-color: transparent;
+}
+
+#author-animation button,
+#author-animation canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline-offset: -3px;
+}
+
+#author-animation.from-pointer button {
+  outline: none;
+}
+
 .profile-name {
   margin: 0;
   font-weight: bold;
