@@ -16,6 +16,7 @@
   <script defer src="./lib/qrcode.js?2026.12.20"></script>
   <script defer src="./src/main.js?2026.12.20"></script>
   <script defer src="./src/logo.js"></script>
+  <script defer src="./src/author.js"></script>
 </head>
 
 <body>
@@ -54,7 +55,9 @@
     <footer>
       <h2>このページの作者</h2>
       <div class="profile">
-        <img class="profile-icon" src="../images/tatt61880.png?2026.12.14" width="56" height="56" alt="Tattアイコン">
+        <button type="button" class="profile-icon" aria-haspopup="dialog" aria-label="TattがQRコードに変身するアニメーションを再生" disabled>
+          <img src="../images/tatt61880.png?2026.12.14" width="56" height="56" alt="">
+        </button>
         <strong>Tatt<wbr>（たっと）</strong>
 
         <ul class="profile-links">
@@ -83,6 +86,9 @@
       </div>
     </footer>
   </div>
+  <dialog id="author-animation" aria-label="Tattが変身したQRコード（QRコード作成ツールへのリンク）">
+    <button type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
+  </dialog>
 </body>
 
 </html>

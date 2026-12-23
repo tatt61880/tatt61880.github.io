@@ -13,7 +13,8 @@ body {
   background-color: #ffffff;
 }
 
-#logo {
+#logo,
+.profile-icon {
   flex: none;
   padding: 0;
   appearance: none;
@@ -22,13 +23,19 @@ body {
   border-radius: 0;
 }
 
-#logo:enabled {
+#logo:enabled,
+.profile-icon:enabled {
   cursor: pointer;
 }
 
-#logo:focus-visible {
+#logo:focus-visible,
+.profile-icon:focus-visible {
   outline: 2px solid #2457c5;
   outline-offset: -2px;
+}
+
+.profile-icon img {
+  display: block;
 }
 
 #logo img {
@@ -103,7 +110,7 @@ ul {
 }
 
 #save,
-button:not(#logo) {
+:is(#expand, #preview button) {
   box-sizing: border-box;
   padding: 8px 14px;
   font: inherit;
@@ -117,7 +124,7 @@ button:not(#logo) {
 }
 
 #save:active,
-button:not(#logo):active {
+:is(#expand, #preview button):active {
   background-color: #c0cbff;
 }
 
@@ -223,4 +230,41 @@ footer h2 {
 .profile-links a:focus-visible {
   outline: 3px solid #2457c5;
   outline-offset: 3px;
+}
+
+#author-animation {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+}
+
+#author-animation::backdrop {
+  background: transparent;
+}
+
+#author-animation button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  cursor: pointer;
+  outline-offset: -4px;
+  background: transparent;
+  border: 0;
+}
+
+#author-animation.from-pointer button {
+  outline: none;
+}
+
+#author-animation canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
