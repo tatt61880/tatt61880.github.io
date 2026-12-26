@@ -101,9 +101,27 @@ h4 {
 }
 
 h2 {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
   padding: 10px 15px;
   margin-top: 10px;
   font-size: 1.3rem;
+}
+
+.heading-icon-defs {
+  position: absolute;
+}
+
+.heading-icon {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .inner {

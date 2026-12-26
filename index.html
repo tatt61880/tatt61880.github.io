@@ -52,7 +52,10 @@
     </header>
 
     <main class="inner">
-      <h2 id="puzzles">パズル</h2>
+      <h2 id="puzzles">
+        <svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-puzzles"></use></svg>
+        パズル
+      </h2>
       <table aria-labelledby="puzzles">
         <tr class="table-heading">
           <th scope="col">ページ</th>
@@ -93,7 +96,10 @@
         </tr>
       </table>
 
-      <h2 id="tools">ツール</h2>
+      <h2 id="tools">
+        <svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tools"></use></svg>
+        ツール
+      </h2>
       <table aria-labelledby="tools">
         <tr class="table-heading">
           <th scope="col">ページ</th>
@@ -200,7 +206,10 @@
         </tr>
       </table>
 
-      <h2 id="math">数学・可視化</h2>
+      <h2 id="math">
+        <svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-math"></use></svg>
+        数学・可視化
+      </h2>
       <table aria-labelledby="math">
         <tr class="table-heading">
           <th scope="col">ページ</th>
@@ -252,7 +261,10 @@
         </tr>
       </table>
 
-      <h2 id="competitive-programming">競技プログラミング</h2>
+      <h2 id="competitive-programming">
+        <svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-competitive-programming"></use></svg>
+        競技プログラミング
+      </h2>
       <table aria-labelledby="competitive-programming">
         <tr class="table-heading">
           <th scope="col">ページ</th>
@@ -282,7 +294,10 @@
         </tr>
       </table>
 
-      <h2 id="articles">記事</h2>
+      <h2 id="articles">
+        <svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-articles"></use></svg>
+        記事
+      </h2>
       <table aria-labelledby="articles">
         <tr class="table-heading">
           <th scope="col">ページ</th>
@@ -303,7 +318,10 @@
     </main>
 
     <footer>
-      <h2>このページの作者</h2>
+      <h2>
+        <svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-author"></use></svg>
+        このページの作者
+      </h2>
 
       <div class="profile">
         <button type="button" class="profile-icon" aria-label="頭上のキャラクターにズームするアニメーションを再生" aria-haspopup="dialog" disabled>
@@ -340,6 +358,36 @@
   <dialog id="author-animation" aria-label="頭の上の小さなキャラクターへズームし、8色を一巡して元に戻ります">
     <button type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
   </dialog>
+
+  <svg class="heading-icon-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <g id="icon-puzzles">
+        <path transform="rotate(45 12 12)" d="M6.2 4.5H8.7C10.8 4.5 8.9 2.6 8.9 1.5C8.9-2.1 15.1-2.1 15.1 1.5C15.1 2.6 13.2 4.5 15.3 4.5H17.8Q19.5 4.5 19.5 6.2
+          V8.7C19.5 10.8 17.9 8.9 17 8.9C14 8.9 14 15.1 17 15.1C17.9 15.1 19.5 13.2 19.5 15.3V17.8Q19.5 19.5 17.8 19.5
+          H15.3C13.2 19.5 15.1 21.4 15.1 22.5C15.1 26.1 8.9 26.1 8.9 22.5C8.9 21.4 10.8 19.5 8.7 19.5H6.2Q4.5 19.5 4.5 17.8
+          V15.3C4.5 13.2 6.1 15.1 7 15.1C10 15.1 10 8.9 7 8.9C6.1 8.9 4.5 10.8 4.5 8.7V6.2Q4.5 4.5 6.2 4.5Z"></path>
+      </g>
+      <g id="icon-tools">
+        <path d="M10.1 9.6A6.1 6.1 0 0 1 18 2.5l-4.1 4.1 3.5 3.5L21.5 6a6.1 6.1 0 0 1-7.1 7.9l-7.1 7.15a3.08 3.08 0 0 1-4.35-4.35Z"></path>
+        <circle cx="5.45" cy="18.55" r=".95" fill="currentColor" stroke="none"></circle>
+      </g>
+      <g id="icon-math">
+        <path d="M2.5 2.5v18a1 1 0 0 0 1 1h18Z"></path>
+        <path d="M7.5 14.5v2h2M6.4 6.4 4.8 8m5.5 2.3L8.7 12m5.5 2.2-1.6 1.6" stroke-width="1.8"></path>
+      </g>
+      <g id="icon-competitive-programming">
+        <path d="M3 17V5.5a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 5.5V17M1.5 17h21l-1.3 2.2a1.6 1.6 0 0 1-1.4.8H4.2a1.6 1.6 0 0 1-1.4-.8Z"></path>
+        <path d="m10 8-2.8 2.5L10 13m4-5 2.8 2.5L14 13" stroke-width="2"></path>
+      </g>
+      <g id="icon-articles">
+        <path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5Z"></path>
+        <path d="M13 2.5V8a1 1 0 0 0 1 1h5.5M8 13h8m-8 4h6" stroke-width="2"></path>
+      </g>
+      <g id="icon-author">
+        <path d="M2.19 5.1H21.81V11.63H15.26V18.9H8.74V11.63H2.19Z"></path>
+      </g>
+    </defs>
+  </svg>
 </body>
 
 </html>
