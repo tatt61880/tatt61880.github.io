@@ -126,7 +126,7 @@ h2 {
   width: var(--icon-size);
   height: var(--icon-size);
   padding: calc(0.125em + 4px);
-  background-color: #a1b1f0;
+  background-color: #c0cbff;
   fill: none;
   stroke: currentcolor;
   stroke-width: 2.2;
