@@ -13,6 +13,17 @@ header {
   z-index: 1;
 }
 
+/* タイトルに href が付くスクロール後だけ、同色の見出しとの間を区切る。 */
+header:has(.page-title[href])::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+  content: '';
+  border-top: 1px solid white;
+}
+
 header h1 {
   display: flex;
   gap: 6px;
