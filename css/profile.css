@@ -49,3 +49,10 @@
   margin-inline-end: 1em;
   object-fit: contain;
 }
+
+@media (forced-colors: active) {
+  .profile-links img {
+    forced-color-adjust: none;
+    background-color: #ffffff;
+  }
+}
