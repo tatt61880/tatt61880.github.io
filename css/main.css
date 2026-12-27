@@ -102,9 +102,9 @@ h4 {
 
 h2 {
   display: flex;
-  gap: 0.4em;
+  gap: 10px;
   align-items: center;
-  padding: 10px 15px;
+  padding-right: 15px;
   margin-top: 10px;
   font-size: 1.3rem;
 }
@@ -114,9 +114,14 @@ h2 {
 }
 
 .heading-icon {
+  --icon-size: calc(1.3em + 8px);
+
+  box-sizing: border-box;
   flex: none;
-  width: 1.05em;
-  height: 1.05em;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  padding: calc(0.125em + 4px);
+  background-color: #a1b1f0;
   fill: none;
   stroke: currentcolor;
   stroke-width: 2.2;
@@ -124,16 +129,29 @@ h2 {
   stroke-linejoin: round;
 }
 
+footer .heading-icon {
+  --icon-size: calc(1.3em + 20px);
+
+  /* 通常の見出しと同じ比率（標準で35.04pxのうち片側6.6px）で余白を取る。 */
+  padding: calc(var(--icon-size) * 6.6 / 35.04);
+}
+
+@media (forced-colors: active) {
+  .heading-icon {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
 .inner {
   margin: 10px;
 }
 
 main h2 {
-  padding: 4px 10px;
+  padding-right: 10px;
   margin-bottom: 8px;
   scroll-margin-top: 4px;
   background-color: #e1e7ff;
-  border-left: 5px solid #8296e0;
 }
 
 table + h2 {
