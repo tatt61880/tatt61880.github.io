@@ -135,34 +135,36 @@ ul {
   height: 100%;
   height: 100dvh;
   max-height: none;
-  padding: 8px;
+  padding: 0;
   border: 0;
 }
 
 #preview[open] {
   display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 8px;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
 }
 
 #preview form {
   justify-self: end;
+  margin: 8px 8px 0 0;
 }
 
+/* 画像自体に4マス分の余白があるので、閉じるボタン以外の領域をすべて使う。 */
 #preview img {
   align-self: center;
-  width: min(100%, 100vh - 80px);
-  width: min(100%, 100dvh - 80px);
-  min-width: 0;
+  max-width: 100%;
+  height: min(100%, 100vw);
+  object-fit: contain;
   image-rendering: pixelated;
 }
 
 @media (aspect-ratio >= 5/4) {
   #preview[open] {
-    grid-template-rows: 1fr;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 0;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: 1fr minmax(0, 100vh) minmax(max-content, 1fr);
+    grid-template-columns: 1fr minmax(0, 100dvh) minmax(max-content, 1fr);
   }
 
   #preview form {
@@ -173,8 +175,8 @@ ul {
   #preview img {
     grid-row: 1;
     grid-column: 2;
-    width: min(100vw - 184px, 100vh - 16px);
-    width: min(100vw - 184px, 100dvh - 16px);
+    width: 100%;
+    height: auto;
   }
 }
 
