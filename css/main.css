@@ -150,12 +150,12 @@ footer .heading-icon {
 }
 
 .inner {
-  margin: 10px;
+  margin: 0 10px 10px;
 }
 
 main h2 {
   padding-right: 10px;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
   scroll-margin-top: 4px;
 }
 
