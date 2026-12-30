@@ -33,10 +33,10 @@ function run(directory) {
 test('同名のCSSをHTMLのディレクトリごとに解決し、lib内のスクリプトも更新する', (t) => {
   const files = {
     'css/main.css': 'body { color: blue; }',
-    'qr/css/main.css': 'body { color: green; }',
-    'qr/lib/qrcode.js': 'window.QRCode = {};',
+    'sub/css/main.css': 'body { color: green; }',
+    'sub/lib/example.js': 'window.example = {};',
     'index.html': '<link href="./css/main.css">',
-    'qr/index.html': '<link href="./css/main.css"><script src="./lib/qrcode.js"></script>',
+    'sub/index.html': '<link href="./css/main.css"><script src="./lib/example.js"></script>',
   };
   const directory = fixture(t, files);
   run(directory);
@@ -45,9 +45,9 @@ test('同名のCSSをHTMLのディレクトリごとに解決し、lib内のス�
     `<link href="./${hashed('css/main.css', files['css/main.css'])}">`,
   );
   assert.equal(
-    fs.readFileSync(path.join(directory, 'qr/index.html'), 'utf8'),
-    `<link href="./${hashed('css/main.css', files['qr/css/main.css'])}">` +
-      `<script src="./${hashed('lib/qrcode.js', files['qr/lib/qrcode.js'])}"></script>`,
+    fs.readFileSync(path.join(directory, 'sub/index.html'), 'utf8'),
+    `<link href="./${hashed('css/main.css', files['sub/css/main.css'])}">` +
+      `<script src="./${hashed('lib/example.js', files['sub/lib/example.js'])}"></script>`,
   );
   for (const [name, content] of Object.entries(files)) {
     if (name.endsWith('.html')) continue;
@@ -68,11 +68,11 @@ test('親・ルート相対パスとクエリ・フラグメントを保持し�
   ].join('\n');
   const directory = fixture(t, {
     'css/main.css': css,
-    'qr/index.html': '<link href="../css/main.css?v=1#theme">\n' + "<link href='/css/main.css?v=2#theme'>\n" + unchanged,
+    'sub/index.html': '<link href="../css/main.css?v=1#theme">\n' + "<link href='/css/main.css?v=2#theme'>\n" + unchanged,
   });
   run(directory);
   assert.equal(
-    fs.readFileSync(path.join(directory, 'qr/index.html'), 'utf8'),
+    fs.readFileSync(path.join(directory, 'sub/index.html'), 'utf8'),
     `<link href="../${hashed('css/main.css', css)}?v=1#theme">\n` + `<link href='/${hashed('css/main.css', css)}?v=2#theme'>\n` + unchanged,
   );
 });

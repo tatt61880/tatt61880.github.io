@@ -1,8 +1,0 @@
-{
-  "extends": ["html-validate:standard"],
-  "rules": {
-    "element-case": "error",
-    "attr-case": "error",
-    "attr-quotes": ["error", { "style": "double" }]
-  }
-}
