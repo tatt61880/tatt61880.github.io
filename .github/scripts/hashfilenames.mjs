@@ -34,9 +34,7 @@ function processHtml(filePath, mapping) {
 
     // クエリとフラグメントは、両方あっても末尾まで保持する。
     const [, base, tail] = url.match(/^([^?#]*)(.*)$/);
-    const targetPath = base.startsWith('/')
-      ? path.resolve(distDir, '.' + base)
-      : path.resolve(path.dirname(filePath), base);
+    const targetPath = base.startsWith('/') ? path.resolve(distDir, '.' + base) : path.resolve(path.dirname(filePath), base);
     const newName = mapping.get(targetPath);
     if (!newName) return match;
 

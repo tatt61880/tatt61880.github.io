@@ -43,7 +43,8 @@ make
 make -C qr
 ```
 
-どちらも必要に応じて `npm ci` を実行し、HTMLの検証とCSSの自動修正・整形を行います。
-ルートの `make` は公開用スクリプトのテストも実行し、`make -C qr` はJavaScriptも自動修正・整形します。
+どちらも必要に応じて `npm ci` を実行し、HTMLの検証とJavaScript・CSSの自動修正・整形を行います。
+ルートの `npm run lint` では、`src/*.js` と `.github/scripts/*.mjs` をESLintで検査し、Prettierで整形します。
+ルートの `make` は `npm test` も実行します。
 
 `main` へのプッシュ時には [GitHub Actions](.github/workflows/pages-hash.yml) が公開用のコピーを作り、[ビルドスクリプト](.github/scripts/hashfilenames.mjs) がCSSとJavaScriptのファイル名にハッシュを付け、HTMLの参照先を更新します。

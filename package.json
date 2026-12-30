@@ -15,14 +15,16 @@
   "homepage": "https://tatt61880.github.io/",
   "scripts": {
     "test": "node --test .github/scripts/*.test.mjs",
-    "lint": "npm run html-validate && npm run stylelint && npm run prettier",
+    "lint": "npm run eslint && npm run html-validate && npm run stylelint && npm run prettier",
+    "eslint": "eslint eslint.config.js ./src/*.js .github/scripts/*.mjs --fix",
     "html-validate": "html-validate \"./*.html\"",
-    "prettier": "prettier --write \"css/*.css\"",
+    "prettier": "prettier --write eslint.config.js \"src/*.js\" \".github/scripts/*.mjs\" \"css/*.css\"",
     "stylelint": "stylelint ./css/*.css --fix"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.8.0",
+    "eslint-config-prettier": "^10.2.0",
     "globals": "^17.6.0",
     "html-validate": "^11.28.0",
     "prettier": "3.10.2",

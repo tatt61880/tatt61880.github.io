@@ -68,15 +68,12 @@ test('親・ルート相対パスとクエリ・フラグメントを保持し�
   ].join('\n');
   const directory = fixture(t, {
     'css/main.css': css,
-    'qr/index.html':
-      '<link href="../css/main.css?v=1#theme">\n' +
-      "<link href='/css/main.css?v=2#theme'>\n" + unchanged,
+    'qr/index.html': '<link href="../css/main.css?v=1#theme">\n' + "<link href='/css/main.css?v=2#theme'>\n" + unchanged,
   });
   run(directory);
   assert.equal(
     fs.readFileSync(path.join(directory, 'qr/index.html'), 'utf8'),
-    `<link href="../${hashed('css/main.css', css)}?v=1#theme">\n` +
-      `<link href='/${hashed('css/main.css', css)}?v=2#theme'>\n` + unchanged,
+    `<link href="../${hashed('css/main.css', css)}?v=1#theme">\n` + `<link href='/${hashed('css/main.css', css)}?v=2#theme'>\n` + unchanged,
   );
 });
 
@@ -90,5 +87,8 @@ test('再実行してもファイル名やHTMLを変更しない', (t) => {
   const contents = names.map((name) => fs.readFileSync(path.join(directory, name)));
   run(directory);
   assert.deepEqual(fs.readdirSync(directory), names);
-  assert.deepEqual(names.map((name) => fs.readFileSync(path.join(directory, name))), contents);
+  assert.deepEqual(
+    names.map((name) => fs.readFileSync(path.join(directory, name))),
+    contents,
+  );
 });

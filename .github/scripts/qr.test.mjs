@@ -14,7 +14,11 @@ function encode(text) {
 }
 
 test('QRの数字・英数字・バイトモードで型番1の容量を使い切れる', () => {
-  for (const [unit, length] of [['0', 41], ['A', 25], ['a', 17]]) {
+  for (const [unit, length] of [
+    ['0', 41],
+    ['A', 25],
+    ['a', 17],
+  ]) {
     assert.equal(encode(unit.repeat(length)).typeNumber, 1);
     assert.equal(encode(unit.repeat(length + 1)).typeNumber, 2);
   }
