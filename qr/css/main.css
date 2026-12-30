@@ -34,10 +34,6 @@ body {
   outline-offset: -2px;
 }
 
-.profile-icon img {
-  display: block;
-}
-
 #logo img {
   display: block;
   image-rendering: pixelated;

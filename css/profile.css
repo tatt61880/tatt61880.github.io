@@ -14,12 +14,29 @@
   height: auto;
 }
 
+.profile-icon img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .profile-links {
   grid-column: 1 / -1;
   padding: 0;
   margin: 0;
   line-height: 1.5;
   list-style: none;
+}
+
+@media (width > 42em) {
+  .profile-icon {
+    grid-row: span 2;
+    width: 100px;
+  }
+
+  .profile-links {
+    grid-column: 2;
+  }
 }
 
 /* 2つ目以降のリンクは、折り返してもアカウント名の左端にそろえる。 */

@@ -257,12 +257,6 @@ td a {
   cursor: pointer;
 }
 
-.profile-icon img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 #author-animation {
   position: fixed;
   inset: 0;
@@ -296,17 +290,6 @@ td a {
 .profile-name {
   margin: 0;
   font-weight: bold;
-}
-
-@media (width > 42em) {
-  .profile-icon {
-    grid-row: span 2;
-    width: 100px;
-  }
-
-  .profile-links {
-    grid-column: 2;
-  }
 }
 
 a:hover {
