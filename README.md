@@ -32,5 +32,6 @@ VS Code の Live Server で手元のページも確認するには、各リポ�
 `make` は必要に応じて `npm ci` を実行し、`npm test` と `npm run lint` を順に実行します。
 `npm run lint` ではHTMLを検証し、JavaScriptとCSSを自動修正・整形します。
 `src/*.js` と `.github/scripts/*.mjs` はESLintとPrettierの対象です。
+`npm run lint:check` はファイルを書き換えずに検査します。GitHub Pages には、整形チェックを含む検査に合格したコミットだけを公開します。
 
 `main` へのプッシュ時には [GitHub Actions](.github/workflows/pages-hash.yml) が公開用のコピーを作り、[ビルドスクリプト](.github/scripts/hashfilenames.mjs) がCSSとJavaScriptのファイル名にハッシュを付け、HTMLの参照先を更新します。
