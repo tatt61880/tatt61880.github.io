@@ -27,8 +27,8 @@ function alreadyHasHash(fileBase, ext) {
 function processHtml(filePath, mapping) {
   let html = fs.readFileSync(filePath, 'utf8');
 
-  // src/href の値だけを置換対象にする（雑に全文置換しない）
-  html = html.replace(/(\s)(src|href)\s*=\s*(["'])([^"']+)\3/gi, (match, space, attr, quote, url) => {
+  // src と href に加え、Worker の読み込み先に使う data-src も更新する。
+  html = html.replace(/(\s)((?:data-)?src|href)\s*=\s*(["'])([^"']+)\3/gi, (match, space, attr, quote, url) => {
     // 外部URL、データURL、ページ内リンクなどは書き換えない。
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|[?#])/i.test(url)) return match;
 

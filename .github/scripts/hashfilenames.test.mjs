@@ -64,7 +64,7 @@ test('親・ルート相対パスとクエリ・フラグメントを保持し�
     '<a href="#section">link</a>',
     '<a href="?page=1#section">link</a>',
     '<img src="data:image/png;base64,AAAA">',
-    '<div data-src="/css/main.css" data-href="/css/main.css"></div>',
+    '<div data-href="/css/main.css"></div>',
   ].join('\n');
   const directory = fixture(t, {
     'css/main.css': css,
@@ -74,6 +74,23 @@ test('親・ルート相対パスとクエリ・フラグメントを保持し�
   assert.equal(
     fs.readFileSync(path.join(directory, 'sub/index.html'), 'utf8'),
     `<link href="../${hashed('css/main.css', css)}?v=1#theme">\n` + `<link href='/${hashed('css/main.css', css)}?v=2#theme'>\n` + unchanged,
+  );
+});
+
+test('Worker の data-src を書き換え、似た名前の属性と外部URLは保持する', (t) => {
+  const js = 'self.onmessage = () => {};';
+  const unchanged = 'data-other-src="./src/centers.js" data-href="./src/centers.js"';
+  const external = '<button data-src="https://example.com/src/centers.js"></button>';
+  const directory = fixture(t, {
+    'src/centers.js': js,
+    'index.html': `<button data-src="./src/centers.js?v=1#worker" ${unchanged}></button>${external}`,
+  });
+  run(directory);
+  const worker = hashed('src/centers.js', js);
+  assert.equal(fs.readFileSync(path.join(directory, worker), 'utf8'), js);
+  assert.equal(
+    fs.readFileSync(path.join(directory, 'index.html'), 'utf8'),
+    `<button data-src="./${worker}?v=1#worker" ${unchanged}></button>${external}`,
   );
 });
 
