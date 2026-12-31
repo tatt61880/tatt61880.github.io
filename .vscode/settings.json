@@ -21,7 +21,7 @@
   "files.autoGuessEncoding": false,
   "files.encoding": "utf8",
   "files.insertFinalNewline": true,
-  "liveServer.settings.port": 0,
+  "liveServer.settings.port": 5500,
   "liveServer.settings.mount": [
     ["/symmetry-puzzle", "../symmetry-puzzle"],
     ["/tyo2020pzl", "../tyo2020pzl"],
