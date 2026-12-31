@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="./css/main.css">
   <link rel="stylesheet" href="./css/breadcrumbs.css">
   <script defer src="./src/header.js"></script>
+  <script defer src="./src/version.js"></script>
   <script defer src="./src/logo.js"></script>
   <script defer src="./src/author.js"></script>
 </head>
@@ -41,19 +42,20 @@
 <body>
   <div id="contents">
     <header>
+      <button type="button" id="logo" aria-label="ロゴの色を変える" disabled>
+        <svg width="40" height="40" viewBox="-2 -2 4 4" aria-hidden="true">
+          <path d="M-1.4 -1 H1.4 Q1.5 -1 1.5 -.9 V-.1 Q1.5 0 1.4 0 H.6 Q.5 0 .5 .1
+                   V.9 Q.5 1 .4 1 H-.4 Q-.5 1 -.5 .9 V.1 Q-.5 0 -.6 0 H-1.4 Q-1.5 0 -1.5 -.1 V-.9 Q-1.5 -1 -1.4 -1Z">
+          </path>
+        </svg>
+      </button>
       <h1>
-        <button type="button" id="logo" aria-label="ロゴの色を変える" disabled>
-          <svg width="40" height="40" viewBox="-2 -2 4 4" aria-hidden="true">
-            <path d="M-1.4 -1 H1.4 Q1.5 -1 1.5 -.9 V-.1 Q1.5 0 1.4 0 H.6 Q.5 0 .5 .1
-                     V.9 Q.5 1 .4 1 H-.4 Q-.5 1 -.5 .9 V.1 Q-.5 0 -.6 0 H-1.4 Q-1.5 0 -1.5 -.1 V-.9 Q-1.5 -1 -1.4 -1Z">
-            </path>
-          </svg>
-        </button>
         <a class="page-title">
           <span><span class="logo-t">t</span>a<span class="logo-t">t</span><span class="logo-t">t</span>61880 GitHub
             Pages</span>
         </a>
       </h1>
+      <span id="version-info">LOCAL</span>
     </header>
     <nav class="breadcrumbs" aria-label="パンくず">
       <ol>
