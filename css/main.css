@@ -134,8 +134,16 @@ h2 {
   stroke-linejoin: round;
 }
 
+footer h2 {
+  min-height: 40px;
+  padding-right: 10px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  background-color: #e8edff;
+}
+
 footer .heading-icon {
-  --icon-size: calc(1.3em + 20px);
+  --icon-size: 40px;
 
   /* 通常の見出しと同じ比率（標準で35.04pxのうち片側6.6px）で余白を取る。 */
   padding: calc(var(--icon-size) * 6.6 / 35.04);
